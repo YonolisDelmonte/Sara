@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una carta para Sara</title>
+<meta name="claude:search" content="Una carta de amor interactiva en tonos rosas. Se toca un sobre con sello de corazón para abrirlo y leer la carta.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#ffe3ec;--fondo2:#e9dcff;--sobre:#f7a8c0;--solapa:#ee8fad;--sello:#b8325f;--tinta:#5a2340;--papel:#fffafb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fondo:#3a1730;--fondo2:#24173f;color-scheme:dark}}
+:root[data-theme="dark"]{--fondo:#3a1730;--fondo2:#24173f}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100svh;-webkit-tap-highlight-color:transparent;background:linear-gradient(160deg,var(--fondo),var(--fondo2));font-family:Lora,Georgia,serif;display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow-x:hidden}
+#inicio{display:flex;flex-direction:column;align-items:center;gap:28px;transition:opacity .5s}
+h1{font:700 2.6rem 'Dancing Script',cursive;color:var(--sello);text-align:center}
+:root[data-theme="dark"] h1{color:#ffc4d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) #inicio p{color:#ffc4d8}}
+#sobre{position:relative;width:min(320px,86vw);aspect-ratio:3/2;border:0;background:var(--sobre);border-radius:10px;cursor:pointer;perspective:800px;box-shadow:0 18px 35px #8a2a5540;animation:latir 2.4s ease-in-out infinite}
+#sobre:focus-visible,#cerrar:focus-visible{outline:3px solid var(--sello);outline-offset:5px}
+.solapa,.frente{position:absolute;inset:0}
+.frente{background:#fbc0d2;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:10px}
+.solapa{background:var(--solapa);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .7s}
+.sello{position:absolute;left:50%;top:58%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:var(--sello);color:#ffe3ec;font-size:30px;line-height:64px;transition:opacity .3s}
+.abriendo{animation:none!important}
+.abriendo .solapa{transform:rotateX(180deg)}
+.abriendo .sello{opacity:0}
+#inicio p{color:var(--tinta);font-style:italic}
+:root[data-theme="dark"] #inicio p{color:#ffc4d8}
+#carta{display:none;width:min(580px,100%);background:var(--papel);color:var(--tinta);padding:40px clamp(22px,6vw,52px);border-radius:6px;box-shadow:0 20px 50px #5a234040;line-height:1.85;animation:salir .9s ease-out}
+#carta h2{font:700 2.2rem 'Dancing Script',cursive;color:var(--sello);margin-bottom:18px}
+#carta p{margin-bottom:16px}
+#carta .firma{font:700 1.8rem 'Dancing Script',cursive;text-align:right;color:var(--sello)}
+#cerrar{display:block;min-height:48px;touch-action:manipulation;margin:24px auto 0;font:inherit;background:var(--sello);color:#fff;border:0;border-radius:99px;padding:10px 24px;cursor:pointer}
+.corazon{position:fixed;bottom:-30px;color:#ff7aa5;pointer-events:none;animation:subir linear forwards}
+@keyframes latir{50%{transform:scale(1.04)}}
+@keyframes salir{from{opacity:0;transform:translateY(60px) scale(.9)}}
+@keyframes subir{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.corazon{display:none}}
+</style>
+</head>
+<body>
+<main id="inicio">
+  <h1>Sara, tienes una carta</h1>
+  <button id="sobre" aria-label="Abrir la carta">
+    <span class="frente"></span><span class="solapa"></span><span class="sello">♥</span>
+  </button>
+  <p>Toca el sobre para abrirlo</p>
+</main>
+
+<article id="carta" tabindex="-1">
+  <h2>Mi niña bella:</h2>
+  <p>Quería dejarte algo que fuera solo tuyo, para que vuelvas a él cuando quieras.</p>
+  <p>Gracias por acompañarme todo este tiempo. Gracias por quedarte, por escucharme, por tus buenos días y tus buenas noches, y por hacer que un día cualquiera se sienta especial.</p>
+  <p>Entre tú y yo puede haber una pantalla, pero lo que me haces sentir no tiene nada de lejano. Me encanta cuando me hablas bonito, cuando eres cariñosa y, sencillamente, tu forma de ser conmigo.</p>
+  <p>Sé que hay días en los que no estás bien. Quiero que confíes en mí y que, cuando puedas, me cuentes cómo estás y lo que sientes. No tienes que estar bien para hablar conmigo. Estoy para ti en todo, sin importar qué.</p>
+  <p>Y si necesitas un rato a solas, está bien. Solo déjame un mensajito para saberlo, porque te extraño y el silencio me cuesta.</p>
+  <p>Me gusta que hablemos de todo y de nada, y esa sonrisa que se me escapa cuando veo un mensaje tuyo. Admiro tu forma de ser, y quiero conocer cada parte de ti: lo que te hace reír, lo que te preocupa y lo que sueñas.</p>
+  <p>No te pido que seas perfecta ni que siempre estés alegre. Te quiero con tus días bonitos y también con los difíciles. Quiero que conmigo te sientas tranquila, escuchada y en casa.</p>
+  <p>Ojalá llegue el día en que pueda abrazarte sin una pantalla en medio. Mientras tanto, te pienso y te elijo.</p>
+  <p>Te amo, mami. Te amo muchísimo, más de lo que sé explicar en una carta.</p>
+  <p class="firma">Hoy y siempre tuyo,<br>tu amorcito</p>
+  <button id="cerrar">Guardar la carta en el sobre</button>
+</article>
+
+<script>
+const $=id=>document.getElementById(id);
+const inicio=$('inicio'),sobre=$('sobre'),carta=$('carta');
+function corazones(){
+  for(let i=0;i<30;i++){
+    const c=document.createElement('span');
+    c.className='corazon';c.textContent='♥';
+    c.style.left=Math.random()*95+'vw';
+    c.style.fontSize=14+Math.random()*24+'px';
+    c.style.animationDuration=4+Math.random()*4+'s';
+    c.style.animationDelay=Math.random()*2+'s';
+    c.onanimationend=()=>c.remove();
+    document.body.appendChild(c);
+  }
+}
+sobre.onclick=()=>{
+  sobre.disabled=true;
+  sobre.classList.add('abriendo');
+  setTimeout(()=>{
+    inicio.style.display='none';
+    carta.style.display='block';
+    carta.focus({preventScroll:true});
+    scrollTo(0,0);
+    corazones();
+  },900);
+};
+$('cerrar').onclick=()=>{
+  carta.style.display='none';
+  inicio.style.display='flex';
+  sobre.classList.remove('abriendo');
+  sobre.disabled=false;
+  sobre.focus();
+};
+</script>
+</body>
+</html>
